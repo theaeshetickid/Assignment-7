@@ -1,0 +1,84 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{physics}
+\usepackage{pawlowski}
+\usepackage{float}
+
+\title{PHY 380 Assignment 7}
+\author{Talal Hage-Mourad}
+\date{December 1st 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Question 1}
+The Taylor expansion of a function for finite differencing using the first term only is the following:
+$$f'(x) = \frac{f(x+h) - f(x)}{h}$$
+
+This, as mentioned before, is only the first term of the Taylor expansion, and is used for something called Forward Differencing. A similar first-order method is called backward differencing, as shown below:
+$$f'(x) = \frac{f(x) - f(x - h)}{h}$$
+However, we can derive more schemes, such as the three-point forward difference formula and the three-point central difference formula. Starting with the central difference formula, we can take the average of the first order forward and backward differencing methods:
+
+$$\frac{1}{2}[\frac{f(x+h) - f(x)}{h} + \frac{f(x) - f(x - h)}{h}]$$
+
+As we can see the $f(x)$ term cancels out and we get the central differencing scheme:
+
+$$f'(x) = \frac{f(x+h) - f(x-h)}{2h}$$
+
+A well-known third order scheme is shown below:
+
+$$f'(x) = \frac{-f(x+2h) + 8f(x+h) - 8f(x-h) + f(x-2h)}{12h}$$
+
+
+\section{Question 2}
+\subsection{No Damping}
+\begin{figure}[H]
+ \centering
+    \includegraphics[width=0.5\linewidth]{Figure 2026-12-01 104119.png}
+    \caption{This is an oscillation of position and velocity over time. As expected, since there are no damping an dissipative forces, it continues oscillating forever.  }
+    \label{fig:placeholder}
+\end{figure}
+
+\subsection{Critically damped}
+\begin{figure}[H]
+ \centering
+    \includegraphics[width=0.5\linewidth]{Figure 2026-12-01 104128.png}
+    \caption{This is the critically damped case $(C^2 = \frac{4k}{m})$, so it reaches equilibrium at the fastest possible rate. It does not "overshoot" the equilibrium point.}
+    \label{fig:placeholder}
+\end{figure}
+
+
+\subsection{Overdamped}
+\begin{figure}[H]
+ \centering
+    \includegraphics[width=0.5\linewidth]{Figure 2026-12-01 104134.png}
+    \caption{This is the overdamped case $(C^2 > \frac{4k}{m})$, so it takes longer than the critically damped case to reach equilibrium.  Like the critically damped case, it does not "overshoot" the equilibrium point.}
+    \label{fig:placeholder}
+\end{figure}
+
+\subsection{Underdamped}
+\begin{figure}[H]
+ \centering
+    \includegraphics[width=0.5\linewidth]{Figure 2026-12-01 104141.png}
+    \caption{This is the underdamped case $(C^2 < \frac{4k}{m})$, so once it reaches equilibrium, it "overshoots" it and continues to oscillate with diminishing energy and amplitude dictated at the rate of an exponential.}
+    \label{fig:placeholder}
+\end{figure}
+
+
+
+\section{Question 3}
+\begin{figure}[H]
+ \centering
+    \includegraphics[width=0.5\linewidth]{Figure 2026-12-01 130722.png}
+    \caption{This is the velocity as a function of time of a bicycle. Although this may be a good approximation for just the initial part of a cyclist riding, it is flawed since it shows that velocity grows indefinitely with time. We know this is not the case realistically because in reality, the air drag force will produce too much force on the bicycle to the point where it could no longer accelerate. This is not shown in this graph}
+    \label{fig:placeholder}
+\end{figure}
+To put reexplain why this is not ideal in a list:
+\begin{enumerate}
+\item{Velocity grows infinitely with time, which is not true}
+\item{The velocity does not eventually become constant due to air drag}
+\end{enumerate}
+
+\end{document}
+)()
